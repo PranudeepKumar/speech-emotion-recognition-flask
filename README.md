@@ -34,3 +34,10 @@ Softmax scores are not calibrated confidence. This app classifies acted CREMA-D 
 ## Model Weights
 
 Download the trained model weights from [Google Drive](https://drive.google.com/file/d/15ZFCiZOkKiPdnt0NzdmEcIsnQAYDcJPm/view?usp=drive_link) and place the downloaded file inside the `models` folder before running the application.
+## Model Weights
+
+Download the trained model weights here:
+
+[Download best_wav2vec_head.pt](https://drive.google.com/file/d/15ZFCiZOkKiPdnt0NzdmEcIsnQAYDcJPm/view?usp=sharing)
+
+Place the downloaded file inside the `models` folder before running the application.

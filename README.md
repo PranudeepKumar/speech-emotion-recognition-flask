@@ -31,3 +31,6 @@ First startup downloads the public Hugging Face `facebook/wav2vec2-base` config/
 - compare the same sample's top label and class scores with notebook `predict_wav_file`
 
 Softmax scores are not calibrated confidence. This app classifies acted CREMA-D labels, not real mental state.
+## Model Weights
+
+Download the trained model weights from [Google Drive](https://drive.google.com/file/d/15ZFCiZOkKiPdnt0NzdmEcIsnQAYDcJPm/view?usp=drive_link) and place the downloaded file inside the `models` folder before running the application.

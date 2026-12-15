@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speech Emotion Recognition</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main class="shell">
+<div class="tag">AUDIO-ONLY · CREMA-D SIX-CLASS MODEL</div>
+<h1>Speech Emotion<br><span>Recognition</span></h1>
+<p class="lead">Upload a short WAV recording of spoken audio. The model predicts an acted dataset emotion label and its softmax score.</p>
+<section class="panel">
+{% if model_ready %}<div class="status good">● Trained model loaded</div>{% else %}<div class="status bad">● Model weights not found / could not load</div><p class="hint">Copy <code>best_wav2vec_head.pt</code> into the project’s <code>models</code> folder, then restart.</p>{% endif %}
+<form method="post" enctype="multipart/form-data">
+<label for="audio">Choose audio (.wav)</label><input id="audio" name="audio" type="file" accept=".wav,audio/wav" required>
+<button type="submit">Analyse voice <span>↗</span></button>
+</form>
+{% if error %}<div class="alert">{{ error }}</div>{% endif %}
+{% if result %}<div class="result"><div class="small">PREDICTED LABEL</div><h2>{{ result.label|capitalize }}</h2><div class="score">{{ "%.2f"|format(result.confidence) }}<small>%</small></div><p>Softmax score (not calibrated certainty)</p>
+<div class="bars">{% for item in result.scores %}<div class="barrow"><span>{{ item.label|capitalize }}</span><div class="track"><div class="fill" style="width:{{ item.score }}%"></div></div><b>{{ "%.1f"|format(item.score) }}%</b></div>{% endfor %}</div>
+<div class="time">Inference time in this app: {{ elapsed_ms }} ms</div></div>{% endif %}
+</section>
+<footer>Research demonstration only. A predicted label is not proof of a person’s real feelings or a psychological assessment.</footer>
+</main></body></html>
